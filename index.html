@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdus Subhan | Android Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0984e3;
+            /* Strong blue */
+            --secondary-color: #74b9ff;
+            /* Light blue */
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --bg-gradient-1: #dff9fb;
+            /* Very light blue/white */
+            --bg-gradient-2: #c7ecee;
+            /* Soft cyan-blue */
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            /* More white background */
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(9, 132, 227, 0.15);
+            /* Blue-tinted shadow */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            line-height: 1.5;
+            background: linear-gradient(135deg, #f1f2f6 0%, #dfe6e9 100%);
+            /* Clean grayish white background */
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            /* Compact padding */
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(116, 185, 255, 0.2) 0%, rgba(9, 132, 227, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+            /* Blue animated blobs */
+            animation: rotate 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            /* Tighter width for better one-page fit */
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.2rem;
+            /* Slighly smaller */
+            font-weight: 800;
+            color: #0984e3;
+            /* Solid blue heading */
+            margin-bottom: 0.2rem;
+            letter-spacing: -1px;
+        }
+
+        .title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a,
+        .contact-info span {
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            /* Adjusted ratio */
+            gap: 2.5rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            /* Full width underline */
+            height: 2px;
+            background: rgba(9, 132, 227, 0.3);
+            /* Blue underline */
+            border-radius: 2px;
+        }
+
+        .summary-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        .card {
+            background: transparent;
+            padding: 0;
+            border: none;
+            box-shadow: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .skills-category {
+            margin-bottom: 1.2rem;
+        }
+
+        .skills-category h4 {
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .pill {
+            background: rgba(9, 132, 227, 0.1);
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(9, 132, 227, 0.2);
+        }
+
+        .exp-header,
+        .proj-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-header h4,
+        .proj-header h4 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .exp-header h5 {
+            font-size: 1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-top: 0.1rem;
+        }
+
+        .badge {
+            background: rgba(9, 132, 227, 0.15);
+            /* Blue badge background */
+            color: var(--primary-color);
+            padding: 0.2rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .duties,
+        .project-item ul {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .duties li,
+        .project-item ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .duties li::before,
+        .project-item ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 0.8;
+            top: 2px;
+        }
+
+        .tech-stack {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ----------------------- 
+           PRINT & 1-PAGE OPTIMIZATIONS 
+           ----------------------- */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .background-animation {
+                display: none !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 10px 40px !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+                background: white !important;
+            }
+
+            /* A4 size optimization */
+            @page {
+                size: A4;
+                margin: 0.5cm;
+            }
+
+            /* Hide URL printing from links */
+            a {
+                text-decoration: none !important;
+                color: #2d3436 !important;
+            }
+
+            .contact-info a {
+                color: #2d3436 !important;
+            }
+
+            /* Make sure elements don't page-break */
+            .section,
+            .card,
+            .skills-category {
+                page-break-inside: avoid;
+            }
+
+            /* Tighten up spacing to fit A4 */
+            .header {
+                margin-bottom: 1rem;
+                padding-bottom: 0.8rem;
+            }
+
+            .name {
+                font-size: 2.8rem;
+            }
+
+            .title {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .section {
+                margin-bottom: 1.2rem;
+            }
+
+            .section-title {
+                margin-bottom: 0.6rem;
+                font-size: 1.3rem;
+            }
+
+            .main-content {
+                gap: 1.5rem;
+            }
+
+            .pill {
+                padding: 0.1rem 0.5rem;
+                font-size: 0.75rem;
+                border: 1px solid #ccc;
+            }
+
+            .summary-text {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .duties li,
+            .project-item ul li {
+                font-size: 0.85rem;
+                margin-bottom: 0.2rem;
+            }
+
+            body {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+    <div class="container glass-panel">
+        <header class="header">
+            <h1 class="name">Abdus Subhan</h1>
+            <h2 class="title">Junior Android Developer</h2>
+            <div class="contact-info">
+                <a href="mailto:itssubhan_m@yahoo.com"><i class="fa-solid fa-envelope"></i> itssubhan_m@yahoo.com</a>
+                <a href="tel:03471293710"><i class="fa-solid fa-phone"></i> 0347-1293710</a>
+                <span><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</span>
+                <a href="https://www.linkedin.com/in/abdus-subhan-552b0822b" target="_blank"><i
+                        class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com/Abdussubhan1" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section">
+                    <h3 class="section-title">Summary</h3>
+                    <p class="summary-text">
+                        Android Developer specializing in Kotlin and Jetpack Compose, with hands-on experience building
+                        enterprise mobile applications. Focused on writing clean, scalable code, integrating APIs
+                        efficiently, and ensuring application stability through performance optimization and crash
+                        monitoring. Taking ownership of features from development to deployment, continuously evolving
+                        skills in modern architecture patterns like MVVM. Seeking a growth-oriented role to craft
+                        impactful mobile solutions.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Skills</h3>
+                    <div class="skills-category">
+                        <h4>Technical</h4>
+                        <div class="pill-container">
+                            <span class="pill">Kotlin</span><span class="pill">Jetpack Compose</span>
+                            <span class="pill">Android SDK</span><span class="pill">XML</span>
+                            <span class="pill">REST APIs</span><span class="pill">Retrofit</span>
+                            <span class="pill">Coroutines</span><span class="pill">MVVM</span>
+                            <span class="pill">StateFlow</span><span class="pill">Firebase</span>
+                            <span class="pill">Crashlytics</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Tools & Frameworks</h4>
+                        <div class="pill-container">
+                            <span class="pill">Android Studio</span><span class="pill">Git & GitHub</span>
+                            <span class="pill">Gradle</span><span class="pill">Postman</span>
+                            <span class="pill">Jetpack Nav</span><span class="pill">Material Design</span>
+                        </div>
+                    </div>
+                    <div class="skills-category">
+                        <h4>Soft Skills</h4>
+                        <div class="pill-container">
+                            <span class="pill">Problem Solving</span><span class="pill">System Ownership</span>
+                            <span class="pill">Team Collaboration</span><span class="pill">Clean Code</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Education</h3>
+                    <div class="card">
+                        <div class="exp-header">
+                            <div>
+                                <h4>BS Applied Physics (Electronics)</h4>
+                                <h5 style="color: var(--text-main); font-weight: normal; font-size: 0.95rem;">University
+                                    of Karachi</h5>
+                            </div>
+                        </div>
+                        <p class="date">October 2021</p>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Extras</h3>
+                    <p style="font-size: 0.9rem;"><strong>Languages:</strong> English (Fluent), Urdu (Native)<br>
+                        <strong>Interests:</strong> Tech Blogs, Fitness, Traveling
+                    </p>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h3 class="section-title">Experience</h3>
+                    <div class="card experience-item">
+                        <div class="exp-header">
+                            <div>
+                                <h4>Junior Android Developer</h4>
+                                <h5>iTecknologi</h5>
+                            </div>
+                            <span class="badge">Feb 2022 - Present</span>
+                        </div>
+                        <ul class="duties">
+                            <li>Developed and maintained enterprise Android apps (Technician & Attendance systems) using
+                                Kotlin and Jetpack Compose.</li>
+                            <li>Designed and implemented responsive UI screens, improving usability and smooth device
+                                performance.</li>
+                            <li>Integrated REST APIs using Retrofit and managed async operations with Coroutines for
+                                efficient data handling.</li>
+                            <li>Refactored legacy modules to improve code maintainability, readability, and system
+                                stability.</li>
+                            <li>Monitored and resolved runtime crashes using Firebase Crashlytics, enhancing application
+                                reliability.</li>
+                            <li>Took ownership of assigned modules from requirement analysis to testing and deployment
+                                readiness.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">Projects</h3>
+                    <div class="card project-item">
+                        <div class="proj-header">
+                            <h4>iTeck Technician App</h4>
+                            <span class="badge">Enterprise</span>
+                        </div>
+                        <p class="tech-stack">Kotlin, Jetpack Compose, Retrofit, Coroutines, MVVM</p>
+                        <ul style="margin-top: 0;">
+                            <li>Enterprise app to manage technician workflows, vehicle installations, and task tracking.
+                                Validates parameters (location, ignition, battery) and integrates backend APIs.</li>
+                            <li>Developed and optimized UI screens using Jetpack Compose.</li>
+                            <li>Managed async operations and integrated REST APIs via Retrofit.</li>
+                            <li>Improved system stability through crash monitoring and debugging.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card project-item">
+                        <div class="proj-header">
+                            <h4>ICS Attendance App</h4>
+                            <span class="badge">Enterprise</span>
+                        </div>
+                        <p class="tech-stack">Kotlin, XML Layouts, Retrofit, SharedPreferences</p>
+                        <ul style="margin-top: 0;">
+                            <li>Internal attendance management app designed to track employee check-ins and operational
+                                data.</li>
+                            <li>Implemented API integrations for robust attendance data sync.</li>
+                            <li>Improved UI responsiveness and overall application performance through codebase
+                                optimization.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
